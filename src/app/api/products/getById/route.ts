@@ -7,7 +7,7 @@ export async function GET(
   const supabase = await createClient()
   const { searchParams } = new URL(req.url);
   const id = Number(searchParams.get("id"));
-
+  console.log(id)
   const { data, error } = await supabase
     .from('products')
     .select(`

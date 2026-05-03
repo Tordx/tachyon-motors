@@ -40,7 +40,7 @@ const ProductDetails = (props: Props) => {
           className="object-cover w-full h-full brightness-90"
           draggable={false}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-black via-transparent to-transparent" />
         <div className="absolute bottom-6 left-6 md:left-12">
           <div className='flex gap-4 items-center justify-center'>
           <h1 className="text-4xl md:text-5xl font-bold drop-shadow-lg">

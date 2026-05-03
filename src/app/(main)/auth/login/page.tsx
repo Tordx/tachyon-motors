@@ -1,5 +1,5 @@
 'use client'
-import AuthButton from '@/components/molecules/auth-buttons'
+import Button from '@/components/molecules/buttons'
 import TextInput from '@/components/molecules/auth-input'
 import { useAuth } from '@/context/auth-context'
 import { AxiosError } from 'axios'
@@ -77,12 +77,12 @@ export default function LoginPage() {
             placeholder="Password"
             required
           />
-          <AuthButton
+          <Button
             type="submit"
             disabled={loading}
           >
             {loading ? 'Loading...' : 'Sign In'}
-          </AuthButton>
+          </Button>
           <div className='h-3'>
             {error && <p className="text-red-500 text-sm">{error}</p>}
           </div>

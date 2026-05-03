@@ -3,8 +3,8 @@ import ProductPageClient from './client'
 import type { Metadata } from 'next'
 
 // 🧠 1️⃣ Generate metadata dynamically based on the product
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const { id } = params
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params
   const product = await ProductService.getById(Number(id))
   const BUCKET_URL = process.env.NEXT_PUBLIC_SUPABASE_STORAGE_URL;
 
@@ -47,8 +47,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   }
 }
 
-export default async function ProductPage({ params }: { params: { id: string } }) {
-  const { id } = params
+export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
   const product_details = await ProductService.getById(Number(id))
 
   let suggested_products: (Product & { seller_name: string })[] | null = null

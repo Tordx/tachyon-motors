@@ -2,12 +2,13 @@ import ForumItem from "./client"
 import { Metadata } from "next"
 import { createClient } from "@/utils/supabase/server";
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params
   const supabase = await createClient()
   const { data: forum, error } = await supabase
     .from("forum_contents")
     .select("title, content")
-    .eq("forum_id", params.id)
+    .eq("forum_id", id)
     .single();
 
   if (error || !forum) {
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
           alt: forum.title,
         },
       ],
-      url: `https://tachyon-motors.vercel.app/forum/${params.id}`,
+      url: `https://tachyon-motors.vercel.app/forum/${id}`,
       type: 'article',
     },
     twitter: {
@@ -43,6 +44,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   }
 }
 
-export default async function Page({ params }: { params: { id: string } }) {
-  return <ForumItem  id={params.id} />
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  return <ForumItem  id={id} />
 }

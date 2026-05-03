@@ -2,7 +2,7 @@
 import { useAuth } from '@/context/auth-context'
 import { useState } from 'react'
 import TextInput from '@/components/molecules/auth-input'
-import AuthButton from '@/components/molecules/auth-buttons'
+import Button from '@/components/molecules/buttons'
 import { useRouter } from 'next/navigation'
 
 export default function ForgotPasswordPage() {
@@ -48,12 +48,12 @@ export default function ForgotPasswordPage() {
           placeholder="Email Address"
           required
         />
-        <AuthButton
+        <Button
           type="submit"
           disabled={loading}
         >
           {loading ? 'Loading...' : 'Reset Password'}
-        </AuthButton>
+        </Button>
         {error && <p className="text-red-500 text-sm">{error}</p>}
         {message && <p className='text-green-500 text-sm'>{message}</p>}
       </form>

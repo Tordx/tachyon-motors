@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import AuthButton from '@/components/molecules/auth-buttons'
+import Button from '@/components/molecules/buttons'
 import { useWindowWidth } from '@/utils/use-window-width'
 import MailBox from '@/components/illustrations/mailbox'
 
@@ -39,7 +39,7 @@ export default function SignUpSuccess() {
           Please check your inbox to verify your account before logging in.
         </p>
         <div className="mt-6">
-          <AuthButton onClick={() => router.push('/login')}>Go to Login</AuthButton>
+          <Button onClick={() => router.push('/login')}>Go to Login</Button>
         </div>
       </div>
     </Suspense>

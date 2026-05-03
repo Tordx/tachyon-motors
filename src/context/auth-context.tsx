@@ -29,7 +29,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true)
   const router = useRouter()
 
-  // ✅ Core: single source of truth for auth state
   const getSession = async () => {
     const { data, error } = await supabaseBrowser.auth.getSession()
     if (error) {
@@ -46,7 +45,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }
 
-  // ✅ Initialize once on mount
   useEffect(() => {
     const initAuth = async () => {
       await getSession()
@@ -54,7 +52,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
     initAuth()
 
-    // ✅ Realtime listener for login/logout
     const { data: listener } = supabaseBrowser.auth.onAuthStateChange(
       async (_event, session) => {
         if (session?.user) {
@@ -68,24 +65,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return () => listener.subscription.unsubscribe()
   }, [])
 
-  // Sign up
   const signUp = async (email: string, username: string, password: string) => {
     return await api.post('/user/create', { email, username, password })
   }
 
-  // Sign in
   const signIn = async (email: string, password: string) => {
     return await api.post('/user/login', { email, password })
   }
 
-  // Sign out
   const signOut = async () => {
     await supabaseBrowser.auth.signOut()
     setUser(null)
     router.push('/auth/login')
   }
 
-  // Forgot password
   const resetPassword = async (email: string) => {
     const { error } = await supabaseBrowser.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/reset-password`,

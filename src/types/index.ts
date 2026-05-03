@@ -1,3 +1,5 @@
+import { ReactNode } from "react";
+
 export type VideoBackgroundProps = {
   videosrc: string[];
   overlayColor?: string;
@@ -94,4 +96,8 @@ export type FilterProps = {
   yearRange: [number, number];
   priceRange: [number, number];
   searchValue: string
+}
+
+export type ContainingProp = {
+  children: ReactNode;
 }

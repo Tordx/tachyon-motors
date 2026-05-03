@@ -31,6 +31,16 @@ export type ProductWithSeller = Product & {
   seller: Seller
 }
 
+export type ProductProps = {
+  data: ProductWithSeller[],
+  meta: {
+    totalPages: number;
+    page: number;
+  }
+
+}
+
+
 export class ProductService {
   /**
    * Fetch all products with seller info
@@ -48,6 +58,29 @@ export class ProductService {
     }))
   }
 
+  static productMock: ProductWithSeller = {
+    id: 0,
+    name: "",
+    vehicle_type: "",
+    classification: "",
+    brand: "",
+    model: "",
+    year: 0,
+    price: 0,
+    mileage: 0,
+    image_name: "",
+    financing_option: "cash",
+    downpayment: 0,
+    created_at: new Date().toISOString(),
+    description: "",
+    seller: {
+      id: 0,
+      name: "",
+      contact_number: "",
+      email: "",
+      address: "",
+    }
+  };
 
   /**
    * Fetch product by ID
@@ -80,9 +113,6 @@ export class ProductService {
     return data || [];
   }
 
-
-
-
   /**
    * Fetch products by seller
    */
@@ -113,5 +143,46 @@ export class ProductService {
 
     if (error) throw error
     return data as Product[]
+  }
+
+  /**
+   * Paginated fetch
+   */
+  static async getPaginated(page: number, limit = 10) {
+    const from = (page - 1) * limit
+    const to = from + limit - 1
+
+    const response = await api.get('admin/dashboard/products/paginated', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+      params: { from, to }
+    })
+
+    const data = response.data as ProductProps
+    return data;
+  }
+
+  /**
+   * Add a new product
+   */
+  static async add(product: Omit<Product, 'id' | 'created_at'>) {
+    const response = await api.post('products/add', product, {
+      headers: { 'Content-Type': 'application/json' }
+    })
+    return response.data as Product
+  }
+
+  static async update(id: number, updates: Partial<Omit<Product, 'id' | 'created_at'>>) {
+    const response = await api.put(`products/${id}/update`, updates, {
+      headers: { 'Content-Type': 'application/json' }
+    })
+    return response.data as Product
+  }
+
+  static async delete(id: number) {
+    const response = await api.delete(`products/${id}/delete`, {
+      headers: { 'Content-Type': 'application/json' }
+    })
+    return response.data
   }
 }

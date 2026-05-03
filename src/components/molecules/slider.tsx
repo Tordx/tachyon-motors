@@ -30,7 +30,7 @@ export const Slider: React.FC<SliderProps> = ({
       onValueChange={onValueChange}
     >
       {/* Track */}
-      <SliderPrimitive.Track className="bg-[#333] relative flex-grow rounded-full h-[4px]">
+      <SliderPrimitive.Track className="bg-[#333] relative grow rounded-full h-1">
         <SliderPrimitive.Range className="absolute bg-white rounded-full h-full" />
       </SliderPrimitive.Track>
 

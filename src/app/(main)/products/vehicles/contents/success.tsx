@@ -1,16 +1,15 @@
-import CheckCircleIcon from '@/components/icons/check-circle'
-import CloseButton from '@/components/icons/close'
-import { AnimatePresence, motion } from 'framer-motion'
-import React from 'react'
+import CheckCircleIcon from "@/components/icons/check-circle";
+import CloseButton from "@/components/icons/close";
+import { AnimatePresence, motion } from "framer-motion";
+import React from "react";
 
 type Props = {
-  open: boolean
-  onClose(): void
-
-}
+  open: boolean;
+  onClose(): void;
+};
 
 const SuccessForm = (props: Props) => {
-  const {open, onClose} = props;
+  const { open, onClose } = props;
 
   return (
     <AnimatePresence>
@@ -25,7 +24,7 @@ const SuccessForm = (props: Props) => {
             initial={{ scale: 0.8, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            transition={{ type: 'spring', stiffness: 120, damping: 15 }}
+            transition={{ type: "spring", stiffness: 120, damping: 15 }}
             className="bg-[#1c1c1c] w-full max-w-4xl rounded-2xl overflow-hidden border border-gray-800 text-white relative shadow-2xl flex flex-col md:flex-row"
           >
             {/* Close Button */}
@@ -38,13 +37,15 @@ const SuccessForm = (props: Props) => {
             <div className="w-full p-6 text-center items-center justify-center flex flex-col gap-4">
               <CheckCircleIcon />
               <h2 className="text-2xl font-semibold mb-2">Success!</h2>
-              <p className="text-gray-300">Your inquiry has been submitted successfully.</p>
+              <p className="text-gray-300">
+                Your inquiry has been submitted successfully.
+              </p>
             </div>
           </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
-  )
-}
+  );
+};
 
-export default SuccessForm
+export default SuccessForm;

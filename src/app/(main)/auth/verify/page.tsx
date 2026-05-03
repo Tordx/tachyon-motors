@@ -4,7 +4,7 @@ import { Suspense, useEffect, useState } from 'react'
 import { notFound, useRouter, useSearchParams } from 'next/navigation'
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
 import Startled from '@/components/illustrations/startled'
-import AuthButton from '@/components/molecules/auth-buttons'
+import Button from '@/components/molecules/buttons'
 import HappyNews from '@/components/illustrations/happy-news'
 import { useWindowWidth } from '@/utils/use-window-width'
 
@@ -51,7 +51,7 @@ export default function VerifyPage() {
           You can now participate in forums, create new topics, ask questions and more!
         </p>
         <div className="mt-6">
-          <AuthButton onClick={() => router.push('/auth/login')}>Go to Login</AuthButton>
+          <Button onClick={() => router.push('/auth/login')}>Go to Login</Button>
         </div>
       </div>
     )
@@ -65,7 +65,7 @@ export default function VerifyPage() {
           This verification link might be invalid or expired.
         </p>
         <div className="mt-6">
-          <AuthButton onClick={() => router.push('/home')}>Go to Home Page</AuthButton>
+          <Button onClick={() => router.push('/home')}>Go to Home Page</Button>
         </div>
       </div>
     </Suspense>

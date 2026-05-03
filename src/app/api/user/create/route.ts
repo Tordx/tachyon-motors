@@ -22,18 +22,16 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: signUpError.message }, { status: 400 })
     }
 
-    // 2️⃣ Extract the newly created user’s ID
     const authUser = signUpData?.user
     if (!authUser) {
       return NextResponse.json({ error: 'User not created' }, { status: 400 })
     }
 
-    // 3️⃣ Insert additional data into your `public.users` table
     const { error: insertError } = await supabase
       .from('users')
       .insert([
         {
-          id: authUser.id, // keep it consistent with Supabase auth
+          id: authUser.id,
           username,
           email,
         },

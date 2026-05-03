@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import CloseButton from '@/components/icons/close'
 import React, { useEffect, useState } from 'react'
 import TextInput from '@/components/molecules/auth-input'
-import AuthButton from '@/components/molecules/auth-buttons'
+import Button from '@/components/molecules/buttons'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useAuth } from '@/context/auth-context'
 import { AxiosError } from 'axios'
@@ -109,9 +109,9 @@ const LoginModal = () => {
                   placeholder="Password"
                   required
                 />
-                <AuthButton type="submit" disabled={loading}>
+                <Button type="submit" disabled={loading}>
                   {loading ? 'Loading...' : 'Sign In'}
-                </AuthButton>
+                </Button>
               </form>
               {error && <div className='text-xs text-red-500 text-left w-full'>{error}</div>}
               <button onClick={(e) => { e.preventDefault(); router.push('/auth/forgot-password') }} className='text-white cursor-pointer'>Forgot Password?</button>

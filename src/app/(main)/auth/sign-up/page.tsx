@@ -3,7 +3,7 @@ import { useAuth } from '@/context/auth-context'
 import { useState } from 'react'
 import TextInput from '@/components/molecules/auth-input'
 import { redirect, useRouter } from 'next/navigation'
-import AuthButton from '@/components/molecules/auth-buttons'
+import Button from '@/components/molecules/buttons'
 
 export default function SignUpPage() {
   const { signUp } = useAuth()
@@ -75,11 +75,11 @@ export default function SignUpPage() {
           required
         />
 
-        <AuthButton
+        <Button
           type="submit"
         >
           Sign Up
-        </AuthButton>
+        </Button>
 
         {error && <p className="text-red-500 text-sm text-center">{error}</p>}
       </form>
